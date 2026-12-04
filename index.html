@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS EGYPT | نظام المدينة الذكية</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome للأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js للرسوم البيانية -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="dark-mode">
+
+    <!-- 1. شاشة الترحيب الاحترافية -->
+    <div id="welcome-screen">
+        <div class="welcome-content">
+            <h1 class="glitch" data-text="NEXUS EGYPT">NEXUS EGYPT</h1>
+            <p>جاري تحميل بروتوكولات المدينة الذكية...</p>
+            <div class="loader"></div>
+            <button id="enter-btn">دخول النظام</button>
+        </div>
+    </div>
+
+    <!-- الواجهة الرئيسية -->
+    <div class="app-container">
+        <!-- القائمة الجانبية (Sidebar) -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fas fa-microchip"></i>
+                <span>NEXUS</span>
+            </div>
+            <nav>
+                <ul>
+                    <li class="active" onclick="showSection('dashboard')"><i class="fas fa-chart-line"></i> لوحة التحكم</li>
+                    <li onclick="showSection('city-map')"><i class="fas fa-city"></i> المدينة التفاعلية</li>
+                    <li onclick="showSection('traffic')"><i class="fas fa-car"></i> نظام المرور</li>
+                    <li onclick="showSection('energy')"><i class="fas fa-bolt"></i> مركز الطاقة</li>
+                    <li onclick="showSection('environment')"><i class="fas fa-leaf"></i> مركز البيئة</li>
+                    <li onclick="showSection('assistant')"><i class="fas fa-robot"></i> المساعد الذكي</li>
+                    <li onclick="showSection('emergency')"><i class="fas fa-ambulance"></i> مركز الطوارئ</li>
+                    <li onclick="showSection('cyber')"><i class="fas fa-shield-alt"></i> الأمن السيبراني</li>
+                    <li onclick="showSection('magazine')"><i class="fas fa-book-open"></i> المجلة الإلكترونية</li>
+                    <li onclick="showSection('academy')"><i class="fas fa-graduation-cap"></i> أكاديمية التكنولوجيا</li>
+                </ul>
+            </nav>
+            <div class="theme-toggle">
+                <i class="fas fa-moon" id="theme-icon"></i>
+                <span id="theme-text">الوضع الليلي</span>
+                <input type="checkbox" id="mode-switch">
+            </div>
+        </aside>
+
+        <!-- منطقة المحتوى الرئيسي -->
+        <main class="main-content">
+            
+            <!-- 1. لوحة التحكم الرئيسية -->
+            <section id="dashboard" class="content-section active">
+                <header>
+                    <h2>لوحة التحكم الرئيسية</h2>
+                    <div class="date-time" id="current-date">Loading...</div>
+                </header>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <i class="fas fa-users"></i>
+                        <div class="info"><h3>السكان</h3><p id="pop-count">1,250,000</p></div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-bolt"></i>
+                        <div class="info"><h3>استهلاك الطاقة</h3><p id="energy-val">450 MW</p></div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-smog"></i>
+                        <div class="info"><h3>جودة الهواء</h3><p id="air-val">ممتاز</p></div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-traffic-light"></i>
+                        <div class="info"><h3>حالة المرور</h3><p id="traffic-val">مستقر</p></div>
+                    </div>
+                </div>
+                <div class="charts-container">
+                    <canvas id="mainChart"></canvas>
+                </div>
+            </section>
+
+            <!-- 2. المدينة التفاعلية -->
+            <section id="city-map" class="content-section">
+                <h2>المدينة التفاعلية</h2>
+                <div class="city-view">
+                    <div class="city-grid">
+                        <div class="building" onclick="cityInfo('برج الإدارة', 'الحالة: تعمل بكفاءة 98%', 'استهلاك الطاقة: منخفض')">برج الإدارة</div>
+                        <div class="building" onclick="cityInfo('محطة الكهرباء', 'الحالة: صيانة دورية', 'استهلاك الطاقة: قصوى')">محطة الكهرباء</div>
+                        <div class="building" onclick="cityInfo('مركز البيانات', 'الحالة: مراقبة أمنية', 'استهلاك الطاقة: متوسط')">مركز البيانات</div>
+                        <div class="building" onclick="cityInfo('المستشفى الذكي', 'الحالة: جاهزية كاملة', 'استهلاك الطاقة: مستقر')">المستشفى الذكي</div>
+                    </div>
+                    <div id="city-details" class="details-panel">اضغط على أي مبنى لعرض تفاصيله...</div>
+                </div>
+            </section>
+
+            <!-- 3. نظام المرور الذكي -->
+            <section id="traffic" class="content-section">
+                <h2>نظام المرور الذكي</h2>
+                <div class="control-panel">
+                    <button class="btn-action" onclick="toggleTrafficMode()">تفعيل وضع تخفيف الازدحام</button>
+                    <p id="traffic-status">الوضع الحالي: <span>عادي</span></p>
+                </div>
+                <div class="traffic-simulation">
+                    <div class="road">
+                        <div class="car" id="car1"></div>
+                        <div class="car" id="car2"></div>
+                        <div class="car" id="car3"></div>
+                    </div>
+                    <div class="traffic-stats">
+                        <p>كثافة المرور: <span id="traffic-density">40%</span></p>
+                        <p>متوسط وقت الانتظار: <span id="wait-time">120 ثانية</span></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. مركز الطاقة -->
+            <section id="energy" class="content-section">
+                <h2>مركز الطاقة</h2>
+                <div class="energy-controls">
+                    <button class="btn-action" onclick="toggleEnergySaving()">تشغيل وضع توفير الطاقة</button>
+                    <div class="energy-comparison">
+                        <div class="comp-box">قبل التوفير: <span id="pre-energy">450 MW</span></div>
+                        <div class="comp-box">بعد التوفير: <span id="post-energy">0 MW</span></div>
+                    </div>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="energyChart"></canvas>
+                </div>
+            </section>
+
+            <!-- 5. مركز البيئة -->
+            <section id="environment" class="content-section">
+                <h2>مركز البيئة</h2>
+                <div class="env-grid">
+                    <div class="env-card"><h3>الحرارة</h3><p id="env-temp">24°C</p></div>
+                    <div class="env-card"><h3>التلوث</h3><p id="env-pollute">منخفض</p></div>
+                    <div class="env-card"><h3>جودة الهواء</h3><p id="env-aqi">92%</p></div>
+                </div>
+                <button class="btn-action" onclick="improveEnvironment()">تفعيل فلاتر الهواء العملاقة</button>
+            </section>
+
+            <!-- 6. المساعد الذكي -->
+            <section id="assistant" class="content-section">
+                <h2>المساعد الذكي NEXUS AI</h2>
+                <div class="chat-container">
+                    <div class="chat-window" id="chat-window">
+                        <div class="bot-msg">مرحباً بك في نظام NEXUS. أنا مساعدك الذكي، كيف يمكنني تحليل المدينة اليوم؟</div>
+                    </div>
+                    <div class="chat-input">
+                        <input type="text" id="user-input" placeholder="اكتب أمرك هنا (مثلاً: حلل حالة المدينة)...">
+                        <button onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 7. مركز الطوارئ -->
+            <section id="emergency" class="content-section">
+                <h2>مركز الطوارئ</h2>
+                <div class="emergency-actions">
+                    <button class="btn-danger" onclick="triggerEmergency('حريق في القطاع A')">بلاغ حريق</button>
+                    <button class="btn-danger" onclick="triggerEmergency('حادث مروري جسيم')">بلاغ حادث</button>
+                    <button class="btn-danger" onclick="triggerEmergency('عطل كهربائي شامل')">بلاغ عطل</button>
+                </div>
+                <div id="emergency-log" class="log-window">في انتظار البلاغات...</div>
+            </section>
+
+            <!-- 8. مركز الأمن السيبراني -->
+            <section id="cyber" class="content-section">
+                <h2>مركز الأمن السيبراني</h2>
+                <div class="cyber-monitor">
+                    <div class="network-status">حالة الشبكة: <span id="net-status">آمنة</span></div>
+                    <div id="cyber-logs" class="log-window">جاري مراقبة الحزم البياناتية...</div>
+                    <button class="btn-action" onclick="simulateAttack()">محاكاة هجوم سيبراني</button>
+                </div>
+            </section>
+
+            <!-- 9. المجلة الإلكترونية -->
+            <section id="magazine" class="content-section">
+                <h2>المجلة الإلكترونية</h2>
+                <div class="mag-grid">
+                    <div class="mag-card">
+                        <img src="https://via.placeholder.com/200x120/0066ff/ffffff?text=IoT" alt="IoT">
+                        <h3>إنترنت الأشياء IoT</h3>
+                        <p>كيف تربط المدينة جميع أجهزتها في شبكة واحدة لتحقيق أقصى كفاءة؟</p>
+                        <a href="#" class="read-more">اقرأ المزيد</a>
+                    </div>
+                    <div class="mag-card">
+                        <img src="https://via.placeholder.com/200x120/00f2ff/000000?text=Edge" alt="Edge">
+                        <h3>الحوسبة الطرفية</h3>
+                        <p>سرعة معالجة البيانات في مكان حدوثها لتقليل وقت الاستجابة في الطوارئ.</p>
+                        <a href="#" class="read-more">اقرأ المزيد</a>
+                    </div>
+                    <div class="mag-card">
+                        <img src="https://via.placeholder.com/200x120/0044aa/ffffff?text=AI" alt="AI">
+                        <h3>الذكاء الاصطناعي</h3>
+                        <p>مستقبل إدارة المدن بدون تدخل بشري باستخدام الخوارزميات التنبؤية.</p>
+                        <a href="#" class="read-more">اقرأ المزيد</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 10. أكاديمية التكنولوجيا -->
+            <section id="academy" class="content-section">
+                <h2>أكاديمية التكنولوجيا</h2>
+                <div id="quiz-container" class="quiz-box">
+                    <p id="question">هل أنت مستعد لبدء اختبار المدن الذكية؟</p>
+                    <div id="options">
+                        <button class="btn-action" onclick="startQuiz()">ابدأ الآن</button>
+                    </div>
+                </div>
+                <div id="result-screen" class="result-box" style="display:none;"></div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- أصوات النظام -->
+    <audio id="click-sound" src="https://www.soundjay.com/button/button-16.mp3"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
