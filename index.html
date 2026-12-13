@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<meta name="description" content="نظام إدارة توزيع الحلويات والمخزون والحسابات">
+<link rel="manifest" href="manifest.webmanifest">
+<title>ZEZO SWEETS</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="brandmark">ZS</div><div><strong>ZEZO SWEETS</strong><small>إدارة التوزيع والحسابات</small></div></div>
+  <div class="top-actions"><span id="offlineBadge" class="pill">● جاهز</span><button class="iconbtn" id="themeBtn" title="تغيير المظهر">◐</button></div>
+</header>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="side-caption">القائمة الرئيسية</div>
+    <button class="nav active" data-page="dashboard">▦ <span>لوحة التحكم</span></button>
+    <button class="nav" data-page="customers">♙ <span>العملاء</span></button>
+    <button class="nav" data-page="distribution">▣ <span>تسجيل توزيع</span></button>
+    <button class="nav" data-page="stock">▤ <span>المخزون</span></button>
+    <button class="nav" data-page="payments">ج.م <span>التحصيل والديون</span></button>
+    <button class="nav" data-page="expenses">↘ <span>المصروفات</span></button>
+    <button class="nav" data-page="reports">▥ <span>التقارير</span></button>
+    <button class="nav" data-page="backup">⤓ <span>النسخ الاحتياطي</span></button>
+    <div class="side-note">يتم حفظ بياناتك على هذا الجهاز.</div>
+  </aside>
+  <main class="main">
+    <section id="dashboard" class="page active">
+      <div class="page-head"><div><p class="eyebrow">نظرة عامة</p><h1>لوحة التحكم</h1><p class="muted">ملخص شغلك وحساباتك في مكان واحد.</p></div><div class="date-chip" id="todayLabel"></div></div>
+      <div class="cards four">
+        <article class="metric"><span>مبيعات اليوم</span><b id="dSales">0 ج.م</b><small>قيمة الصاج بعد المرتجعات</small></article>
+        <article class="metric"><span>المتحصل اليوم</span><b id="dPaid">0 ج.م</b><small>الفلوس التي تم تحصيلها</small></article>
+        <article class="metric"><span>المتبقي عند العملاء</span><b id="dDebt">0 ج.م</b><small>إجمالي أرصدة العملاء</small></article>
+        <article class="metric"><span>صافي حركة الخزنة اليوم</span><b id="dCash">0 ج.م</b><small>تحصيلات ناقص مصروفات</small></article>
+      </div>
+      <div class="cards three compact">
+        <article class="metric"><span>صاج خرج اليوم</span><b id="dOut">0</b></article>
+        <article class="metric"><span>مرتجعات اليوم</span><b id="dReturns">0</b></article>
+        <article class="metric"><span>المخزون الحالي</span><b id="dStock">0</b></article>
+      </div>
+      <div class="grid2">
+        <article class="panel"><div class="panel-head"><h2>آخر عمليات التوزيع</h2><button class="textbtn" data-go="distribution">إضافة توزيع +</button></div><div id="recentDistributions" class="table-wrap"></div></article>
+        <article class="panel"><div class="panel-head"><h2>ملخص سريع</h2></div><div class="quick-list"><div><span>عدد العملاء</span><b id="dCustomers">0</b></div><div><span>إجمالي الديون</span><b id="dAllDebt">0 ج.م</b></div><div><span>إجمالي المصروفات اليوم</span><b id="dExpenses">0 ج.م</b></div><div><span>رصيد الخزنة التراكمي</span><b id="dCashBalance">0 ج.م</b></div><div><span>إجمالي الصاج الموزع اليوم</span><b id="dNetTrays">0</b></div></div></article>
+      </div>
+    </section>
+
+    <section id="customers" class="page">
+      <div class="page-head"><div><p class="eyebrow">دفتر العملاء</p><h1>العملاء</h1><p class="muted">احفظ بيانات العملاء وأسعارهم المتفق عليها.</p></div><button class="primary" id="addCustomerBtn">＋ عميل جديد</button></div>
+      <div class="toolbar"><input id="customerSearch" placeholder="ابحث بالاسم أو رقم الهاتف أو المنطقة..."><span id="customerCount" class="muted"></span></div>
+      <div class="panel table-wrap" id="customersTable"></div>
+    </section>
+
+    <section id="distribution" class="page">
+      <div class="page-head"><div><p class="eyebrow">حركة البيع</p><h1>تسجيل توزيع جديد</h1><p class="muted">السعر يمكن أن يكون خاصًا بالعميل أو بنوع الحلويات.</p></div></div>
+      <div class="panel form-panel">
+        <form id="distributionForm" class="form-grid">
+          <label>التاريخ<input type="date" id="distDate" required></label>
+          <label>العميل<select id="distCustomer" required><option value="">اختر العميل</option></select></label>
+          <label>نوع الحلويات<input id="distType" placeholder="مثال: شرقي / غربي / كنافة" required></label>
+          <label>عدد الصاج<input id="distQty" type="number" min="1" step="1" placeholder="0" required></label>
+          <label>سعر الصاج (جنيه)<input id="distPrice" type="number" min="0" step="0.01" placeholder="0" required></label>
+          <label>ملاحظة<input id="distNote" placeholder="اختياري"></label>
+          <div class="form-total"><span>إجمالي العملية</span><strong id="distTotal">0 ج.م</strong></div>
+          <button class="primary" type="submit">حفظ عملية التوزيع</button>
+        </form>
+      </div>
+      <article class="panel"><div class="panel-head"><h2>سجل التوزيع</h2><span class="muted">يمكن تسجيل مرتجع من زر العملية</span></div><div id="distributionTable" class="table-wrap"></div></article>
+    </section>
+
+    <section id="stock" class="page">
+      <div class="page-head"><div><p class="eyebrow">إدارة الكميات</p><h1>المخزون</h1><p class="muted">سجل دخول الصاج واعرف المتاح بعد التوزيع والمرتجعات.</p></div></div>
+      <div class="cards three compact">
+        <article class="metric"><span>إجمالي الداخل</span><b id="sIn">0</b></article>
+        <article class="metric"><span>صافي الخارج</span><b id="sOut">0</b></article>
+        <article class="metric"><span>المتاح حاليًا</span><b id="sAvailable">0</b></article>
+      </div>
+      <div class="panel form-panel"><h2>إضافة كمية للمخزون</h2><form id="stockForm" class="form-grid"><label>التاريخ<input id="stockDate" type="date" required></label><label>عدد الصاج الداخل<input id="stockQty" type="number" min="1" step="1" required></label><label class="wide">ملاحظة<input id="stockNote" placeholder="مثال: استلام إنتاج اليوم"></label><button class="primary" type="submit">إضافة للمخزون</button></form></div>
+      <article class="panel"><div class="panel-head"><h2>حركات المخزون</h2></div><div id="stockTable" class="table-wrap"></div></article>
+    </section>
+
+    <section id="payments" class="page">
+      <div class="page-head"><div><p class="eyebrow">إدارة الحسابات</p><h1>التحصيل والديون</h1><p class="muted">سجل أي دفعة من العميل، كاملة أو جزء من الحساب.</p></div></div>
+      <div class="cards three compact"><article class="metric"><span>إجمالي المبيعات</span><b id="pSales">0 ج.م</b></article><article class="metric"><span>إجمالي المحصل</span><b id="pPaid">0 ج.م</b></article><article class="metric"><span>إجمالي المتبقي</span><b id="pDebt">0 ج.م</b></article></div>
+      <div class="panel form-panel"><h2>تسجيل تحصيل</h2><form id="paymentForm" class="form-grid"><label>التاريخ<input type="date" id="payDate" required></label><label>العميل<select id="payCustomer" required><option value="">اختر العميل</option></select></label><label>المبلغ المحصل<input id="payAmount" type="number" min="0.01" step="0.01" required></label><label>طريقة الدفع<select id="payMethod"><option>نقدي</option><option>تحويل</option><option>محفظة إلكترونية</option><option>أخرى</option></select></label><label class="wide">ملاحظة<input id="payNote" placeholder="اختياري"></label><button class="primary" type="submit">حفظ التحصيل</button></form></div>
+      <article class="panel"><div class="panel-head"><h2>أرصدة العملاء</h2></div><div id="balancesTable" class="table-wrap"></div></article>
+      <article class="panel"><div class="panel-head"><h2>سجل التحصيلات</h2></div><div id="paymentsTable" class="table-wrap"></div></article>
+    </section>
+
+    <section id="expenses" class="page">
+      <div class="page-head"><div><p class="eyebrow">الخزنة</p><h1>المصروفات</h1><p class="muted">سجل مصاريف الشغل والسحب الشخصي بوضوح.</p></div></div>
+      <div class="panel form-panel"><h2>إضافة مصروف أو سحب</h2><form id="expenseForm" class="form-grid"><label>التاريخ<input type="date" id="expDate" required></label><label>النوع<select id="expType"><option>مواصلات</option><option>شراء حلويات</option><option>تغليف</option><option>مصروف تشغيل</option><option>سحب شخصي - زيزو</option><option>سحب شخصي - ابن الخال</option><option>أخرى</option></select></label><label>المبلغ<input id="expAmount" type="number" min="0.01" step="0.01" required></label><label>ملاحظة<input id="expNote" placeholder="اختياري"></label><button class="primary" type="submit">حفظ المصروف</button></form></div>
+      <article class="panel"><div class="panel-head"><h2>سجل المصروفات</h2></div><div id="expensesTable" class="table-wrap"></div></article>
+    </section>
+
+    <section id="reports" class="page">
+      <div class="page-head"><div><p class="eyebrow">تحليل الأداء</p><h1>التقارير</h1><p class="muted">حدد فترة واعرف إجمالي العملاء والمبيعات والتحصيل.</p></div></div>
+      <div class="panel form-panel"><div class="form-grid"><label>من تاريخ<input type="date" id="reportFrom"></label><label>إلى تاريخ<input type="date" id="reportTo"></label><button class="primary" id="runReport">عرض التقرير</button></div></div>
+      <div id="reportResults" class="cards four"></div>
+      <article class="panel"><div class="panel-head"><h2>ملخص العملاء خلال الفترة</h2></div><div id="reportCustomers" class="table-wrap"></div></article>
+    </section>
+
+    <section id="backup" class="page">
+      <div class="page-head"><div><p class="eyebrow">حماية البيانات</p><h1>النسخ الاحتياطي والإعدادات</h1><p class="muted">احتفظ بنسخة من بياناتك بشكل دوري.</p></div></div>
+      <div class="grid2">
+        <article class="panel"><h2>نسخة احتياطية</h2><p class="muted">نزّل ملف JSON يحتوي على العملاء والتوزيع والمخزون والتحصيلات والمصروفات.</p><button class="primary" id="exportBtn">تنزيل نسخة احتياطية</button></article>
+        <article class="panel"><h2>استعادة نسخة</h2><p class="muted">اختر ملف نسخة احتياطية سابق. الاستعادة تستبدل البيانات الحالية.</p><input type="file" id="importFile" accept=".json,application/json"><button class="danger" id="importBtn">استعادة البيانات</button></article>
+      </div>
+      <article class="panel"><h2>إعدادات عامة</h2><label class="setting-row">اسم النشاط<input id="businessName" value="ZEZO SWEETS"></label><button class="primary" id="saveSettings">حفظ الإعدادات</button><p class="muted tiny">البيانات محفوظة على هذا المتصفح فقط. امسح بيانات المتصفح أو غيّر الجهاز؟ قد تفقد البيانات إذا لم تحتفظ بنسخة احتياطية.</p></article>
+      <article class="panel"><h2>ملاحظات التشغيل دون إنترنت</h2><ul class="help-list"><li>افتح الموقع أول مرة مع الإنترنت إذا كنت تستخدم رابط استضافة، وبعدها يمكن تشغيله دون اتصال.</li><li>لو فتحت ملف HTML مباشرة، ستعمل الوظائف الأساسية، لكن تثبيت الموقع كتطبيق PWA يحتاج استضافة آمنة HTTPS أو localhost.</li><li>لا تحذف بيانات المتصفح قبل تصدير نسخة احتياطية.</li></ul></article>
+    </section>
+  </main>
+</div>
+
+<dialog id="customerDialog"><form method="dialog" id="customerForm"><div class="dialog-head"><h2 id="customerDialogTitle">عميل جديد</h2><button class="iconbtn" value="cancel">✕</button></div><input type="hidden" id="editCustomerId"><div class="form-grid"><label>اسم العميل<input id="cName" required></label><label>رقم الموبايل<input id="cPhone" inputmode="tel"></label><label>المنطقة / العنوان<input id="cAddress"></label><label>نوع الحلويات المفضل<input id="cSweetType" placeholder="اختياري"></label><label>سعر الصاج الافتراضي<input id="cPrice" type="number" min="0" step="0.01" placeholder="يمكن تغييره عند التوزيع"></label></div><div class="dialog-actions"><button class="primary" id="saveCustomer" type="submit">حفظ العميل</button><button class="secondary" value="cancel">إلغاء</button></div></form></dialog>
+<div id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
